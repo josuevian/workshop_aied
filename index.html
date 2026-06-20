@@ -1,439 +1,1335 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="description" content="I Workshop on AIED Unplugged — AI education for resource-constrained environments. Festival of Learning 2026, June 28."/>
-<title>WAIEDU 2026 — I Workshop on AIED Unplugged</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="style.css"/>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta
+      name="description"
+      content="I Workshop on AIED Unplugged — AI education for resource-constrained environments. Festival of Learning 2026, June 28."
+    />
+    <title>WAIEDU 2026 — I Workshop on AIED Unplugged</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- READING PROGRESS -->
+    <div
+      class="progress-bar"
+      id="progress-bar"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    ></div>
 
-<!-- READING PROGRESS -->
-<div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-
-<!-- NAV -->
-<nav class="nav">
-  <div class="nav__logo">
-    <img src="https://waiedu.nees.ufal.br/assets/img/logo/logo.svg" alt="WAIEDU 2026" onerror="this.style.display='none'"/>
-    <div>
-      <span class="nav__logo-text">WAIEDU 2026</span>
-      <span class="nav__logo-sub">AIED Unplugged</span>
-    </div>
-  </div>
-  <ul class="nav__links" id="nav-menu">
-    <li><a href="#home" data-nav="home">Home</a></li>
-    <li><a href="#cfp" data-nav="cfp">CFP</a></li>
-    <li><a href="#panels" data-nav="panels">Panels</a></li>
-    <li><a href="#dates" data-nav="dates">Dates</a></li>
-    <li><a href="#submission" data-nav="submission">Submission</a></li>
-    <li><a href="#organisation" data-nav="organisation">Organisation</a></li>
-    <li><a href="https://chat.whatsapp.com/IjAppgX66gi2YTenP6wG5b" target="_blank" rel="noopener" class="nav__cta">Connect with us</a></li>
-  </ul>
-  <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section id="home" class="hero">
-  <svg class="hero__blobs" viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true">
-    <path class="hero__blob hero__blob--mid" d="M0,0 H1600 V520 C1430,610 1330,470 1190,460 C1040,450 980,600 820,560 C660,520 660,360 480,330 C300,300 250,430 90,400 C40,390 10,360 0,330 Z"/>
-    <path class="hero__blob hero__blob--light" d="M0,180 C160,120 230,260 360,300 C520,350 560,230 720,260 C900,295 880,470 1060,510 C1230,548 1290,420 1460,440 C1540,450 1580,480 1600,510 V760 H0 Z"/>
-  </svg>
-  <div class="container">
-    <div class="hero__inner">
-      <div>
-        <div class="hero__badge">
-          <span class="hero__badge-dot"></span>
-          Festival of Learning 2026
-        </div>
-        <h1 class="hero__title">I Workshop on <span class="accent">AIED Unplugged</span></h1>
-        <p class="hero__desc">Connect with the largest AIED community in the Global South. A full-day workshop bringing together researchers, educators, and practitioners to design, implement, and evaluate offline-first, low-skill, shared-device AIED solutions that connect innovation to actionable policy roadmaps.</p>
-        <div class="hero__actions">
-          <a href="https://chat.whatsapp.com/IjAppgX66gi2YTenP6wG5b" target="_blank" rel="noopener" class="btn btn--solid">Connect with us!</a>
-          <a href="#cfp" class="btn btn--outline">Learn more</a>
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav__logo">
+        <img
+          src="https://waiedu.nees.ufal.br/assets/img/logo/logo.svg"
+          alt="WAIEDU 2026"
+          onerror="this.style.display = 'none'"
+        />
+        <div>
+          <span class="nav__logo-text">WAIEDU 2026</span>
+          <span class="nav__logo-sub">AIED Unplugged</span>
         </div>
       </div>
-      <div class="hero__media rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/hero/hero-5/hero-img.png" alt="Student engaging with AIED Unplugged learning tools"/>
-      </div>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="container">
-      <div class="countdown" id="countdown" aria-label="Countdown to workshop day">
-        <div class="countdown__label">
-          <span class="countdown__dot"></span>
-          Workshop starts in
-        </div>
-        <div class="countdown__units">
-          <div class="countdown__unit"><span class="countdown__num" id="cd-days">00</span><span class="countdown__txt">days</span></div>
-          <div class="countdown__sep">:</div>
-          <div class="countdown__unit"><span class="countdown__num" id="cd-hours">00</span><span class="countdown__txt">hrs</span></div>
-          <div class="countdown__sep">:</div>
-          <div class="countdown__unit"><span class="countdown__num" id="cd-mins">00</span><span class="countdown__txt">min</span></div>
-          <div class="countdown__sep">:</div>
-          <div class="countdown__unit"><span class="countdown__num" id="cd-secs">00</span><span class="countdown__txt">sec</span></div>
-        </div>
-      </div>
-      <div class="stats__row">
-        <div class="stat"><div class="stat__num">Full Day</div><div class="stat__label">Workshop format</div></div>
-        <div class="stat"><div class="stat__num">5 Panels</div><div class="stat__label">Structured sessions</div></div>
-        <div class="stat"><div class="stat__num">3 pages</div><div class="stat__label">Springer LNCS submission</div></div>
-        <div class="stat"><div class="stat__num">Jun 28</div><div class="stat__label">Workshop day, 2026</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CFP -->
-<section id="cfp" class="section">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Call for Participation</span>
-      <h2 class="s-title">Who we welcome &amp; what we aim to achieve</h2>
-      <p class="s-lead">We welcome broad international representation, with active encouragement of contributions from traditionally underrepresented regions, particularly the Global South.</p>
-    </div>
-    <div class="cfp__grid">
-      <div class="who-list rev">
-        <div class="who-item">
-          <div class="who-icon"><svg viewBox="0 0 15 15" fill="none" stroke-width="1.4" stroke-linecap="round"><circle cx="7.5" cy="5" r="2.8"/><path d="M2 13s.8-4 5.5-4 5.5 4 5.5 4"/></svg></div>
-          <div><div class="who-name">Technologists</div><div class="who-desc">Building AI for education</div></div>
-        </div>
-        <div class="who-item">
-          <div class="who-icon"><svg viewBox="0 0 15 15" fill="none" stroke-width="1.4" stroke-linecap="round"><rect x="1.5" y="2" width="12" height="11" rx="1.5"/><path d="M4 6h7M4 9h4"/></svg></div>
-          <div><div class="who-name">Researchers</div><div class="who-desc">AIED, EDM, and Learning@Scale</div></div>
-        </div>
-        <div class="who-item">
-          <div class="who-icon"><svg viewBox="0 0 15 15" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M2 12l2-4 3 2 2-5 3 7"/></svg></div>
-          <div><div class="who-name">Students &amp; Educators</div><div class="who-desc">Practitioners in learning contexts</div></div>
-        </div>
-        <div class="who-item">
-          <div class="who-icon"><svg viewBox="0 0 15 15" fill="none" stroke-width="1.4" stroke-linecap="round"><rect x="1" y="4" width="13" height="8" rx="1.5"/><path d="M5 4V3a1 1 0 011-1h3a1 1 0 011 1v1"/></svg></div>
-          <div><div class="who-name">Industry &amp; NGO Representatives</div><div class="who-desc">Organizations deploying EdTech</div></div>
-        </div>
-        <div class="who-item">
-          <div class="who-icon"><svg viewBox="0 0 15 15" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M2 11V5l5.5-3 5.5 3v6l-5.5 3z"/><path d="M7.5 14V8M2 8h11"/></svg></div>
-          <div><div class="who-name">Policymakers &amp; Stakeholders</div><div class="who-desc">Connecting innovation to policy</div></div>
-        </div>
-      </div>
-      <div class="aims-list rev">
-        <div class="aim"><div class="aim__verb">Synthesize</div><div class="aim__text">Offline-first, low-skill, shared-device practices for equitable learning</div></div>
-        <div class="aim"><div class="aim__verb">Examine</div><div class="aim__text">Evidence from real cases — math and writing assessment via low-cost capture and offline analysis</div></div>
-        <div class="aim"><div class="aim__verb">Connect</div><div class="aim__text">Leapfrogging and innovation to policy roadmaps in underserved contexts</div></div>
-        <div class="aim"><div class="aim__verb">Co-create</div><div class="aim__text">A prioritized research and policy agenda for underserved contexts worldwide</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TOPICS -->
-<section id="topics" class="section section--soft">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Scope &amp; Topics</span>
-      <h2 class="s-title">Topics of interest</h2>
-      <p class="s-lead"><strong>"Unplugged"</strong> refers to AIED solutions that do not depend on constant internet access, designed for users with limited digital skills and device access.</p>
-    </div>
-    <div class="filter-tags rev" role="group" aria-label="Filter topics by category">
-      <button class="filter-tag is-active" data-filter="all">All Topics</button>
-      <button class="filter-tag" data-filter="tech">Technical</button>
-      <button class="filter-tag" data-filter="pedagogy">Pedagogy</button>
-      <button class="filter-tag" data-filter="policy">Policy &amp; Ethics</button>
-    </div>
-    <div class="topics__grid rev">
-      <div class="topic" data-cat="tech"><div class="topic__n">01</div><h3 class="topic__title">Offline &amp; Low-Connectivity Workflows</h3><p class="topic__body">Learning systems designed to function without reliable internet, enabling education in disconnected environments.</p></div>
-      <div class="topic" data-cat="tech"><div class="topic__n">02</div><h3 class="topic__title">Multi-user &amp; Shared-Device Interaction</h3><p class="topic__body">Interaction paradigms supporting multiple learners on a single device, reducing per-capita technology costs.</p></div>
-      <div class="topic" data-cat="pedagogy"><div class="topic__n">03</div><h3 class="topic__title">Formative Assessment Cycles</h3><p class="topic__body">Lightweight, continuous assessment without cloud infrastructure, delivering actionable insights to teachers.</p></div>
-      <div class="topic" data-cat="pedagogy"><div class="topic__n">04</div><h3 class="topic__title">Equitable Learning Progression</h3><p class="topic__body">Frameworks for supporting learner growth in constrained contexts, without assuming digital fluency.</p></div>
-      <div class="topic" data-cat="policy"><div class="topic__n">05</div><h3 class="topic__title">Governance, Privacy &amp; Ethics</h3><p class="topic__body">Curricular alignment and ethical considerations when deploying AI in high-equity-impact, low-resource settings.</p></div>
-      <div class="topic" data-cat="tech"><div class="topic__n">06</div><h3 class="topic__title">Low-cost Data Capture Toolchains</h3><p class="topic__body">Paper capture, image recognition, and offline analysis pipelines at minimal infrastructure cost.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PANELS -->
-<section id="panels" class="section">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Panels</span>
-      <h2 class="s-title">Workshop Panels</h2>
-      <p class="s-lead">Each session brings together panelists for structured discussion, position statements, and community debate.</p>
-    </div>
-    <div class="panels__list">
-      <div class="panel-item rev" data-panel>
-        <button class="panel-trigger" aria-expanded="false">
-          <span class="panel-num">01</span>
-          <span class="panel-head">
-            <span class="panel-title">Designing for the Edge: Making AI Accessible for Low-Infrastructure Environments</span>
-            <span class="panel-desc">Strategies and architectures for deploying AI-powered learning tools where connectivity and hardware are severely limited.</span>
-          </span>
-          <span class="panel-chevron" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
-          </span>
-        </button>
-        <div class="panel-content">
-          <div class="panel-content__inner">
-            <p>This panel examines hardware-light architectures, edge inference, and progressive enhancement patterns that let AIED tools degrade gracefully when connectivity drops. Panelists will share field experience from deployments in rural and peri-urban schools.</p>
-            <div class="panel-meta">
-              <span><strong>Format:</strong> 3 panelists + moderator</span>
-              <span><strong>Duration:</strong> 60 minutes</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="panel-item rev" data-panel>
-        <button class="panel-trigger" aria-expanded="false">
-          <span class="panel-num">02</span>
-          <span class="panel-head">
-            <span class="panel-title">Bridging the Learning Gap: Applying AI for Foundational Literacies</span>
-            <span class="panel-desc">Evidence-based approaches to using AI for reading, writing, and mathematics in underserved populations.</span>
-          </span>
-          <span class="panel-chevron" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
-          </span>
-        </button>
-        <div class="panel-content">
-          <div class="panel-content__inner">
-            <p>Discussion centers on early-grade reading and numeracy interventions, drawing on low-cost capture methods (handwriting recognition, voice) and offline-analyzable assessment data to close foundational learning gaps at scale.</p>
-            <div class="panel-meta">
-              <span><strong>Format:</strong> 3 panelists + moderator</span>
-              <span><strong>Duration:</strong> 60 minutes</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="panel-item rev" data-panel>
-        <button class="panel-trigger" aria-expanded="false">
-          <span class="panel-num">03</span>
-          <span class="panel-head">
-            <span class="panel-title">Personalization for Equity: Inclusive AIED Solutions</span>
-            <span class="panel-desc">How adaptive learning can be designed to serve, not exclude, learners with diverse backgrounds and constraints.</span>
-          </span>
-          <span class="panel-chevron" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
-          </span>
-        </button>
-        <div class="panel-content">
-          <div class="panel-content__inner">
-            <p>Panelists debate the tension between personalization and equity: adaptive systems can widen gaps if they assume stable connectivity or device access. The session surfaces design patterns that personalize without excluding.</p>
-            <div class="panel-meta">
-              <span><strong>Format:</strong> 3 panelists + moderator</span>
-              <span><strong>Duration:</strong> 60 minutes</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="panel-item rev" data-panel>
-        <button class="panel-trigger" aria-expanded="false">
-          <span class="panel-num">04</span>
-          <span class="panel-head">
-            <span class="panel-title">Co-Creation of Prioritized Agenda for Global South (2026–2028)</span>
-            <span class="panel-desc">Collaborative session to define a shared research and policy agenda for AIED in resource-constrained settings.</span>
-          </span>
-          <span class="panel-chevron" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
-          </span>
-        </button>
-        <div class="panel-content">
-          <div class="panel-content__inner">
-            <p>An interactive working session — not a traditional panel — where attendees co-author a prioritized list of research questions and policy recommendations for AIED in the Global South over the next three years.</p>
-            <div class="panel-meta">
-              <span><strong>Format:</strong> Facilitated workshop</span>
-              <span><strong>Duration:</strong> 60 minutes</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="panel-item rev" data-panel>
-        <button class="panel-trigger" aria-expanded="false">
-          <span class="panel-num">05</span>
-          <span class="panel-head">
-            <span class="panel-title">Synthesis and Action: Building the AIED Unplugged Consortium</span>
-            <span class="panel-desc">Closing session to consolidate outcomes, establish working groups, and outline next steps for the community.</span>
-          </span>
-          <span class="panel-chevron" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
-          </span>
-        </button>
-        <div class="panel-content">
-          <div class="panel-content__inner">
-            <p>The day closes with a synthesis of insights from all panels, formation of standing working groups, and a roadmap for an ongoing AIED Unplugged consortium connecting researchers and practitioners year-round.</p>
-            <div class="panel-meta">
-              <span><strong>Format:</strong> Plenary + breakout groups</span>
-              <span><strong>Duration:</strong> 60 minutes</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DATES -->
-<section id="dates" class="section section--soft">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Important Dates</span>
-      <h2 class="s-title">Key milestones for 2026</h2>
-      <p class="s-lead">All deadlines are firm and aligned with Festival of Learning 2026 review policies. Submissions through EasyChair only.</p>
-    </div>
-    <div class="tl rev">
-      <div class="tl__rail"><div class="tl__fill"></div></div>
-      <div class="tl__steps">
-        <button class="tl-step" data-detail="Submissions open via EasyChair. Begin preparing your 3-page panel proposal in Springer LNCS format."><div class="tl-step__dot"></div><div class="tl-step__date">Apr 6, 2026</div><div class="tl-step__label">Submissions Open</div></button>
-        <button class="tl-step" data-detail="Final deadline for panel proposal submission. Late submissions will not be considered for review."><div class="tl-step__dot"></div><div class="tl-step__date">May 9, 2026</div><div class="tl-step__label">Submission Deadline</div></button>
-        <button class="tl-step" data-detail="Authors are notified of acceptance decisions following double-blind peer review by at least two reviewers."><div class="tl-step__dot"></div><div class="tl-step__date">May 30, 2026</div><div class="tl-step__label">Acceptance Notification</div></button>
-        <button class="tl-step" data-detail="Accepted authors submit camera-ready versions incorporating reviewer feedback, formatted per Springer LNCS guidelines."><div class="tl-step__dot"></div><div class="tl-step__date">Jun 8, 2026</div><div class="tl-step__label">Camera-ready Due</div></button>
-        <button class="tl-step" data-detail="The full-day workshop takes place as part of Festival of Learning 2026, featuring 5 panels and the consortium synthesis session."><div class="tl-step__dot"></div><div class="tl-step__date">Jun 28, 2026</div><div class="tl-step__label">Workshop Day</div></button>
-      </div>
-      <div class="tl-detail" id="tl-detail" aria-live="polite">
-        <span class="tl-detail__icon">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 6.5v3.2M7 4.3v.3"/></svg>
-        </span>
-        <span id="tl-detail-text">Select a milestone above to see details.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SUBMISSION -->
-<section id="submission" class="section">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Collaborative Article &amp; Submission</span>
-      <h2 class="s-title">How to submit your panel proposal</h2>
-      <p class="s-lead">Submissions must be in English, in Springer LNCS format, submitted as PDF via EasyChair. Incorrect format may result in rejection without review.</p>
-    </div>
-    <div class="sub__grid">
-      <div class="rules rev">
-        <div class="rule"><span class="rule__n">01</span><p class="rule__text">Submit electronically via <a href="https://easychair.org/conferences/?conf=waiedu26" target="_blank" rel="noopener">EasyChair (WAIEDU26)</a> as a PDF file. No other channels accepted.</p></div>
-        <div class="rule"><span class="rule__n">02</span><p class="rule__text">Use <strong>Springer LNCS format</strong>. Consult <a href="https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines" target="_blank" rel="noopener">Springer's guidelines</a> and use their official LaTeX or Word templates.</p></div>
-        <div class="rule"><span class="rule__n">03</span><p class="rule__text"><strong>Maximum 3 pages (PDF)</strong> including: theme and relevance, 3 panelists and moderator, session structure, and expected takeaways.</p></div>
-        <div class="rule"><span class="rule__n">04</span><p class="rule__text">Panel sessions run <strong>60 minutes</strong>. Include brief position statements from each panelist and a moderated discussion plan.</p></div>
-        <div class="rule"><span class="rule__n">05</span><p class="rule__text"><strong>Double-blind peer review</strong> with at least two reviewers — committee members and invited experts — aligned with Festival of Learning 2026 ethics policies.</p></div>
-      </div>
-      <div class="rev">
-        <div class="criteria">
-          <div class="criteria__ttl">Review Criteria</div>
-          <div class="crit"><div class="crit__dot"></div><p class="crit__text"><strong>Relevance to AIED Unplugged</strong> — alignment with the workshop's core constraints and goals</p></div>
-          <div class="crit"><div class="crit__dot"></div><p class="crit__text"><strong>Clarity &amp; Rigor</strong> — clear problem framing, sound methodology, well-structured argument</p></div>
-          <div class="crit"><div class="crit__dot"></div><p class="crit__text"><strong>Contribution to Practice or Policy</strong> — actionable insights for practitioners and policymakers</p></div>
-          <div class="crit"><div class="crit__dot"></div><p class="crit__text"><strong>Evidence &amp; Method Transparency</strong> — grounded in data or verifiable experience</p></div>
-          <div class="crit"><div class="crit__dot"></div><p class="crit__text"><strong>Discussion Potential</strong> — capacity to generate community debate and actionable outcomes</p></div>
-        </div>
-        <a href="https://easychair.org/conferences/?conf=waiedu26" target="_blank" rel="noopener" class="btn-submit">
-          Submit via EasyChair
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ORGANIZAÇÃO -->
-<section id="organisation" class="section section--soft">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Organisation</span>
-      <h2 class="s-title">Workshop Chairs</h2>
-      <p class="s-lead">Jointly organized by researchers from leading Brazilian and international institutions, with a commitment to Global South representation.</p>
-    </div>
-    <div class="chairs__grid">
-      <div class="pcard rev"><div class="pcard__role">Workshop Chair</div><div class="pcard__name">Ig Ibert Bittencourt</div><div class="pcard__affil">Federal University of Alagoas (UFAL)</div><button class="pcard__email" data-copy="ig.ibert@ic.ufal.br" type="button" aria-label="Copy email ig.ibert@ic.ufal.br"><span class="pcard__email-text">ig.ibert@ic.ufal.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Workshop Chair</div><div class="pcard__name">Seiji Isotani</div><div class="pcard__affil">University of Pennsylvania</div><button class="pcard__email" data-copy="sisotani@upenn.edu" type="button" aria-label="Copy email sisotani@upenn.edu"><span class="pcard__email-text">sisotani@upenn.edu</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Workshop Chair</div><div class="pcard__name">Thomaz Edson Veloso</div><div class="pcard__affil">IA.Edu Institute</div><button class="pcard__email" data-copy="thomaz.veloso@iaedu.org.br" type="button" aria-label="Copy email thomaz.veloso@iaedu.org.br"><span class="pcard__email-text">thomaz.veloso@iaedu.org.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Workshop Chair</div><div class="pcard__name">Carlos dos Santos Portela</div><div class="pcard__affil">Federal University of Pará (UFPA)</div><button class="pcard__email" data-copy="csp@ufpa.br" type="button" aria-label="Copy email csp@ufpa.br"><span class="pcard__email-text">csp@ufpa.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-    </div>
-    <div class="s-head rev" style="margin-top:48px;margin-bottom:24px">
-      <span class="overline">Organizing Committee</span>
-    </div>
-    <div class="committee__grid">
-      <div class="pcard rev"><div class="pcard__role">Organizing Committee</div><div class="pcard__name">Emanuel Marques Queiroga</div><div class="pcard__affil">INCT IA.Edu / Federal Technological University of Paraná</div><button class="pcard__email" data-copy="emanuelmqueiroga@gmail.com" type="button" aria-label="Copy email emanuelmqueiroga@gmail.com"><span class="pcard__email-text">emanuelmqueiroga@gmail.com</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Organizing Committee</div><div class="pcard__name">Maúna Soares de Baldini Rocha</div><div class="pcard__affil">INCT IA.Edu / Center for Excellence in Social Technologies</div><button class="pcard__email" data-copy="mauna.rocha@nees.ufal.br" type="button" aria-label="Copy email mauna.rocha@nees.ufal.br"><span class="pcard__email-text">mauna.rocha@nees.ufal.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Organizing Committee</div><div class="pcard__name">Nicolas Yan Bittencourt Santana Pereira</div><div class="pcard__affil">Federal University of Alagoas (UFAL)</div><button class="pcard__email" data-copy="nybsp@ic.ufal.br" type="button" aria-label="Copy email nybsp@ic.ufal.br"><span class="pcard__email-text">nybsp@ic.ufal.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Organizing Committee</div><div class="pcard__name">Cristian Cechinel</div><div class="pcard__affil">Federal University of Santa Catarina (UFSC)</div><button class="pcard__email" data-copy="cristian.cechinel@ufsc.br" type="button" aria-label="Copy email cristian.cechinel@ufsc.br"><span class="pcard__email-text">cristian.cechinel@ufsc.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-      <div class="pcard rev"><div class="pcard__role">Organizing Committee</div><div class="pcard__name">Elton Sarmanho Siqueira</div><div class="pcard__affil">Federal University of Pará (UFPA)</div><button class="pcard__email" data-copy="eltonss@ufpa.br" type="button" aria-label="Copy email eltonss@ufpa.br"><span class="pcard__email-text">eltonss@ufpa.br</span><span class="pcard__email-icon"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"/></svg></span></button></div>
-    </div>
-  </div>
-</section>
-
-<!-- PARCEIROS — Seção destacada, fundo branco, cards definidos -->
-<section class="partners-section">
-  <div class="container">
-    <div class="s-head rev">
-      <span class="overline">Institutional Support</span>
-      <h2 class="s-title">Partner Institutions</h2>
-      <p class="s-lead">WAIEDU 2026 is supported by leading research institutions and funding agencies committed to AI in education and learning equity in Brazil and Latin America.</p>
-    </div>
-    <div class="partners__grid">
-      <a href="https://ufal.br/" target="_blank" rel="noopener" class="partner-card rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/clients/ufal.png" alt="UFAL"/>
-        <div class="partner-card__name">UFAL</div><div class="partner-card__detail">Federal University of Alagoas — host institution and academic anchor of the workshop.</div>
-      </a>
-      <a href="https://www.nees.ufal.br/" target="_blank" rel="noopener" class="partner-card rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/clients/nees.png" alt="NEES"/>
-        <div class="partner-card__name">NEES</div><div class="partner-card__detail">Center for Excellence in Social Technologies — research group leading the AIED Unplugged initiative.</div>
-      </a>
-      <a href="https://iaedu.nees.ufal.br/" target="_blank" rel="noopener" class="partner-card rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/clients/iaedu.png" alt="IA.Edu"/>
-        <div class="partner-card__name">IA.Edu</div><div class="partner-card__detail">National institute advancing AI applications for education across Brazil.</div>
-      </a>
-      <a href="https://unesco.nees.ufal.br/" target="_blank" rel="noopener" class="partner-card rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/clients/unesco_catedra.png" alt="UNESCO Chair"/>
-        <div class="partner-card__name">UNESCO Chair</div><div class="partner-card__detail">UNESCO Chair partnership supporting equitable, context-aware AI in education.</div>
-      </a>
-      <a href="https://www.gov.br/cnpq/pt-br/" target="_blank" rel="noopener" class="partner-card rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/clients/cnpq.png" alt="CNPq"/>
-        <div class="partner-card__name">CNPq</div><div class="partner-card__detail">Brazilian National Council for Scientific and Technological Development — research funding agency.</div>
-      </a>
-      <a href="https://www.fapeal.br/" target="_blank" rel="noopener" class="partner-card rev">
-        <img src="https://waiedu.nees.ufal.br/assets/img/clients/fapeal.png" alt="FAPEAL"/>
-        <div class="partner-card__name">FAPEAL</div><div class="partner-card__detail">Alagoas State Research Foundation — regional funding agency supporting local research.</div>
-      </a>
-    </div>
-    <div class="collab-box rev">
-      <div class="collab-box__text">
-        <div class="collab-box__title">Join the Collaborative Article</div>
-        <div class="collab-box__desc">We invite researchers, educators, and practitioners interested in AI in Education for low-infrastructure contexts to join a collaborative position article that will synthesize evidence and emerging consensus on AIED for learning equity in the Global South.</div>
-      </div>
-      <a href="https://chat.whatsapp.com/IjAppgX66gi2YTenP6wG5b" target="_blank" rel="noopener" class="btn btn--solid">
-        Join us!
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- BACK TO TOP -->
-<button class="back-to-top" id="back-to-top" aria-label="Back to top">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>
-</button>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__inner">
-      <div class="footer__brand">
-        <img src="https://waiedu.nees.ufal.br/assets/img/logo/logo.svg" alt="WAIEDU" onerror="this.style.display='none'"/>
-        <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.7)">WAIEDU 2026</span>
-      </div>
-      <span class="footer__copy">I Workshop on AIED Unplugged &middot; Festival of Learning 2026 &middot; June 28, 2026</span>
-      <ul class="footer__links">
-        <li><a href="https://easychair.org/conferences/?conf=waiedu26" target="_blank" rel="noopener">EasyChair</a></li>
-        <li><a href="https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines" target="_blank" rel="noopener">Springer LNCS</a></li>
-        <li><a href="https://www.nees.ufal.br/" target="_blank" rel="noopener">NEES/UFAL</a></li>
+      <ul class="nav__links" id="nav-menu">
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#cfp" data-nav="cfp">CFP</a></li>
+        <li><a href="#panels" data-nav="panels">Panels</a></li>
+        <li><a href="#dates" data-nav="dates">Dates</a></li>
+        <li><a href="#submission" data-nav="submission">Submission</a></li>
+        <li>
+          <a href="#organisation" data-nav="organisation">Organisation</a>
+        </li>
+        <li>
+          <a
+            href="https://chat.whatsapp.com/IjAppgX66gi2YTenP6wG5b"
+            target="_blank"
+            rel="noopener"
+            class="nav__cta"
+            >Connect with us</a
+          >
+        </li>
       </ul>
-    </div>
-  </div>
-</footer>
+      <button
+        class="nav__toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
 
-<script src="main.js"></script>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <svg
+        class="hero__blobs"
+        viewBox="0 0 1600 760"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          class="hero__blob hero__blob--mid"
+          d="M0,0 H1600 V520 C1430,610 1330,470 1190,460 C1040,450 980,600 820,560 C660,520 660,360 480,330 C300,300 250,430 90,400 C40,390 10,360 0,330 Z"
+        />
+        <path
+          class="hero__blob hero__blob--light"
+          d="M0,180 C160,120 230,260 360,300 C520,350 560,230 720,260 C900,295 880,470 1060,510 C1230,548 1290,420 1460,440 C1540,450 1580,480 1600,510 V760 H0 Z"
+        />
+      </svg>
+      <div class="container">
+        <div class="hero__inner">
+          <div>
+            <div class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Festival of Learning 2026
+            </div>
+            <h1 class="hero__title">
+              I Workshop on <span class="accent">AIED Unplugged</span>
+            </h1>
+            <p class="hero__desc">
+              Connect with the largest AIED community in the Global South
+              through the <strong>Workshop on AIED Unplugged</strong>. This
+              full-day workshop brings together researchers, educators, and
+              practitioners to design, implement, and evaluate offline-first,
+              low-skill, shared-device AIED solutions that connect innovation to
+              actionable policy roadmaps.
+            </p>
+            <div class="hero__actions">
+              <a
+                href="https://chat.whatsapp.com/IjAppgX66gi2YTenP6wG5b"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--solid"
+                >Connect with us!</a
+              >
+              <a href="#cfp" class="btn btn--outline">Learn more</a>
+            </div>
+          </div>
+          <div class="hero__media rev">
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/hero/hero-5/hero-img.png"
+              alt="Student engaging with AIED Unplugged learning tools"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="container">
+          <div
+            class="countdown"
+            id="countdown"
+            aria-label="Countdown to workshop day"
+          >
+            <div class="countdown__label">
+              <span class="countdown__dot"></span>
+              Workshop starts in
+            </div>
+            <div class="countdown__units">
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-days">00</span
+                ><span class="countdown__txt">days</span>
+              </div>
+              <div class="countdown__sep">:</div>
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-hours">00</span
+                ><span class="countdown__txt">hrs</span>
+              </div>
+              <div class="countdown__sep">:</div>
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-mins">00</span
+                ><span class="countdown__txt">min</span>
+              </div>
+              <div class="countdown__sep">:</div>
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-secs">00</span
+                ><span class="countdown__txt">sec</span>
+              </div>
+            </div>
+          </div>
+          <div class="stats__row">
+            <div class="stat">
+              <div class="stat__num">Full Day</div>
+              <div class="stat__label">Workshop format</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">5 Panels</div>
+              <div class="stat__label">Structured sessions</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">3 pages</div>
+              <div class="stat__label">Springer LNCS submission</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">Jun 28</div>
+              <div class="stat__label">Workshop day, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- TOAST -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
+    <!-- CFP -->
+    <section id="cfp" class="section">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Call for Participation</span>
+          <h2 class="s-title">Who we welcome &amp; what we aim to achieve</h2>
+          <p class="s-lead">
+            We welcome broad international representation, with active
+            encouragement of contributions from traditionally underrepresented
+            regions, particularly the Global South.
+          </p>
+        </div>
+        <div class="cfp__grid">
+          <div class="who-list rev">
+            <div class="who-item">
+              <div class="who-icon">
+                <svg
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                >
+                  <circle cx="7.5" cy="5" r="2.8" />
+                  <path d="M2 13s.8-4 5.5-4 5.5 4 5.5 4" />
+                </svg>
+              </div>
+              <div>
+                <div class="who-name">Technologists</div>
+                <div class="who-desc">Building AI for education</div>
+              </div>
+            </div>
+            <div class="who-item">
+              <div class="who-icon">
+                <svg
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                >
+                  <rect x="1.5" y="2" width="12" height="11" rx="1.5" />
+                  <path d="M4 6h7M4 9h4" />
+                </svg>
+              </div>
+              <div>
+                <div class="who-name">Researchers</div>
+                <div class="who-desc">AIED, EDM, and Learning@Scale</div>
+              </div>
+            </div>
+            <div class="who-item">
+              <div class="who-icon">
+                <svg
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M2 12l2-4 3 2 2-5 3 7" />
+                </svg>
+              </div>
+              <div>
+                <div class="who-name">Students &amp; Educators</div>
+                <div class="who-desc">Practitioners in learning contexts</div>
+              </div>
+            </div>
+            <div class="who-item">
+              <div class="who-icon">
+                <svg
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                >
+                  <rect x="1" y="4" width="13" height="8" rx="1.5" />
+                  <path d="M5 4V3a1 1 0 011-1h3a1 1 0 011 1v1" />
+                </svg>
+              </div>
+              <div>
+                <div class="who-name">Industry &amp; NGO Representatives</div>
+                <div class="who-desc">Organizations deploying EdTech</div>
+              </div>
+            </div>
+            <div class="who-item">
+              <div class="who-icon">
+                <svg
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M2 11V5l5.5-3 5.5 3v6l-5.5 3z" />
+                  <path d="M7.5 14V8M2 8h11" />
+                </svg>
+              </div>
+              <div>
+                <div class="who-name">Policymakers &amp; Stakeholders</div>
+                <div class="who-desc">Connecting innovation to policy</div>
+              </div>
+            </div>
+          </div>
+          <div class="aims-list rev">
+            <div class="aim">
+              <div class="aim__verb">Synthesize</div>
+              <div class="aim__text">
+                Offline-first, low-skill, shared-device practices for equitable
+                learning
+              </div>
+            </div>
+            <div class="aim">
+              <div class="aim__verb">Examine</div>
+              <div class="aim__text">
+                Evidence from real cases — math and writing assessment via
+                low-cost capture and offline analysis
+              </div>
+            </div>
+            <div class="aim">
+              <div class="aim__verb">Connect</div>
+              <div class="aim__text">
+                Leapfrogging and innovation to policy roadmaps in underserved
+                contexts
+              </div>
+            </div>
+            <div class="aim">
+              <div class="aim__verb">Co-create</div>
+              <div class="aim__text">
+                A prioritized research and policy agenda for underserved
+                contexts worldwide
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPICS -->
+    <section id="topics" class="section section--soft">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Scope &amp; Topics</span>
+          <h2 class="s-title">Topics of interest</h2>
+          <p class="s-lead">
+            <strong>"Unplugged"</strong> refers to AIED solutions that do not
+            depend on constant internet access, designed for users with limited
+            digital skills and device access.
+          </p>
+        </div>
+        <div
+          class="filter-tags rev"
+          role="group"
+          aria-label="Filter topics by category"
+        >
+          <button class="filter-tag is-active" data-filter="all">
+            All Topics
+          </button>
+          <button class="filter-tag" data-filter="tech">Technical</button>
+          <button class="filter-tag" data-filter="pedagogy">Pedagogy</button>
+          <button class="filter-tag" data-filter="policy">
+            Policy &amp; Ethics
+          </button>
+        </div>
+        <div class="topics__grid rev">
+          <div class="topic" data-cat="tech">
+            <div class="topic__n">01</div>
+            <h3 class="topic__title">
+              Offline &amp; Low-Connectivity Workflows
+            </h3>
+            <p class="topic__body">
+              Learning systems designed to function without reliable internet,
+              enabling education in disconnected environments.
+            </p>
+          </div>
+          <div class="topic" data-cat="tech">
+            <div class="topic__n">02</div>
+            <h3 class="topic__title">
+              Multi-user &amp; Shared-Device Interaction
+            </h3>
+            <p class="topic__body">
+              Interaction paradigms supporting multiple learners on a single
+              device, reducing per-capita technology costs.
+            </p>
+          </div>
+          <div class="topic" data-cat="pedagogy">
+            <div class="topic__n">03</div>
+            <h3 class="topic__title">Formative Assessment Cycles</h3>
+            <p class="topic__body">
+              Lightweight, continuous assessment without cloud infrastructure,
+              delivering actionable insights to teachers.
+            </p>
+          </div>
+          <div class="topic" data-cat="pedagogy">
+            <div class="topic__n">04</div>
+            <h3 class="topic__title">Equitable Learning Progression</h3>
+            <p class="topic__body">
+              Frameworks for supporting learner growth in constrained contexts,
+              without assuming digital fluency.
+            </p>
+          </div>
+          <div class="topic" data-cat="policy">
+            <div class="topic__n">05</div>
+            <h3 class="topic__title">Governance, Privacy &amp; Ethics</h3>
+            <p class="topic__body">
+              Curricular alignment and ethical considerations when deploying AI
+              in high-equity-impact, low-resource settings.
+            </p>
+          </div>
+          <div class="topic" data-cat="tech">
+            <div class="topic__n">06</div>
+            <h3 class="topic__title">Low-cost Data Capture Toolchains</h3>
+            <p class="topic__body">
+              Paper capture, image recognition, and offline analysis pipelines
+              at minimal infrastructure cost.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANELS -->
+    <section id="panels" class="section">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Panels</span>
+          <h2 class="s-title">Workshop Panels</h2>
+          <p class="s-lead">
+            Each session brings together panelists for structured discussion,
+            position statements, and community debate.
+          </p>
+        </div>
+        <div class="panels__list">
+          <div class="panel-item rev" data-panel>
+            <button class="panel-trigger" aria-expanded="false">
+              <span class="panel-num">01</span>
+              <span class="panel-head">
+                <span class="panel-title"
+                  >Designing for the Edge: Making AI Accessible for
+                  Low-Infrastructure Environments</span
+                >
+                <span class="panel-desc"
+                  >Strategies and architectures for deploying AI-powered
+                  learning tools where connectivity and hardware are severely
+                  limited.</span
+                >
+              </span>
+              <span class="panel-chevron" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </span>
+            </button>
+            <div class="panel-content">
+              <div class="panel-content__inner">
+                <p>
+                  This panel examines hardware-light architectures, edge
+                  inference, and progressive enhancement patterns that let AIED
+                  tools degrade gracefully when connectivity drops. Panelists
+                  will share field experience from deployments in rural and
+                  peri-urban schools.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>Format:</strong> 3 panelists + moderator</span>
+                  <span><strong>Duration:</strong> 60 minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-item rev" data-panel>
+            <button class="panel-trigger" aria-expanded="false">
+              <span class="panel-num">02</span>
+              <span class="panel-head">
+                <span class="panel-title"
+                  >Bridging the Learning Gap: Applying AI for Foundational
+                  Literacies</span
+                >
+                <span class="panel-desc"
+                  >Evidence-based approaches to using AI for reading, writing,
+                  and mathematics in underserved populations.</span
+                >
+              </span>
+              <span class="panel-chevron" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </span>
+            </button>
+            <div class="panel-content">
+              <div class="panel-content__inner">
+                <p>
+                  Discussion centers on early-grade reading and numeracy
+                  interventions, drawing on low-cost capture methods
+                  (handwriting recognition, voice) and offline-analyzable
+                  assessment data to close foundational learning gaps at scale.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>Format:</strong> 3 panelists + moderator</span>
+                  <span><strong>Duration:</strong> 60 minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-item rev" data-panel>
+            <button class="panel-trigger" aria-expanded="false">
+              <span class="panel-num">03</span>
+              <span class="panel-head">
+                <span class="panel-title"
+                  >Personalization for Equity: Inclusive AIED Solutions</span
+                >
+                <span class="panel-desc"
+                  >How adaptive learning can be designed to serve, not exclude,
+                  learners with diverse backgrounds and constraints.</span
+                >
+              </span>
+              <span class="panel-chevron" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </span>
+            </button>
+            <div class="panel-content">
+              <div class="panel-content__inner">
+                <p>
+                  Panelists debate the tension between personalization and
+                  equity: adaptive systems can widen gaps if they assume stable
+                  connectivity or device access. The session surfaces design
+                  patterns that personalize without excluding.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>Format:</strong> 3 panelists + moderator</span>
+                  <span><strong>Duration:</strong> 60 minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-item rev" data-panel>
+            <button class="panel-trigger" aria-expanded="false">
+              <span class="panel-num">04</span>
+              <span class="panel-head">
+                <span class="panel-title"
+                  >Co-Creation of Prioritized Agenda for Global South
+                  (2026–2028)</span
+                >
+                <span class="panel-desc"
+                  >Collaborative session to define a shared research and policy
+                  agenda for AIED in resource-constrained settings.</span
+                >
+              </span>
+              <span class="panel-chevron" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </span>
+            </button>
+            <div class="panel-content">
+              <div class="panel-content__inner">
+                <p>
+                  An interactive working session — not a traditional panel —
+                  where attendees co-author a prioritized list of research
+                  questions and policy recommendations for AIED in the Global
+                  South over the next three years.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>Format:</strong> Facilitated workshop</span>
+                  <span><strong>Duration:</strong> 60 minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-item rev" data-panel>
+            <button class="panel-trigger" aria-expanded="false">
+              <span class="panel-num">05</span>
+              <span class="panel-head">
+                <span class="panel-title"
+                  >Synthesis and Action: Building the AIED Unplugged
+                  Consortium</span
+                >
+                <span class="panel-desc"
+                  >Closing session to consolidate outcomes, establish working
+                  groups, and outline next steps for the community.</span
+                >
+              </span>
+              <span class="panel-chevron" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </span>
+            </button>
+            <div class="panel-content">
+              <div class="panel-content__inner">
+                <p>
+                  The day closes with a synthesis of insights from all panels,
+                  formation of standing working groups, and a roadmap for an
+                  ongoing AIED Unplugged consortium connecting researchers and
+                  practitioners year-round.
+                </p>
+                <div class="panel-meta">
+                  <span
+                    ><strong>Format:</strong> Plenary + breakout groups</span
+                  >
+                  <span><strong>Duration:</strong> 60 minutes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATES -->
+    <section id="dates" class="section section--soft">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Important Dates</span>
+          <h2 class="s-title">Key milestones for 2026</h2>
+          <p class="s-lead">
+            All deadlines are firm and aligned with Festival of Learning 2026
+            review policies. Submissions through EasyChair only.
+          </p>
+        </div>
+        <div class="tl rev">
+          <div class="tl__rail"><div class="tl__fill"></div></div>
+          <div class="tl__steps">
+            <button
+              class="tl-step"
+              data-detail="Submissions open via EasyChair. Begin preparing your 3-page panel proposal in Springer LNCS format."
+            >
+              <div class="tl-step__dot"></div>
+              <div class="tl-step__date">Apr 6, 2026</div>
+              <div class="tl-step__label">Submissions Open</div>
+            </button>
+            <button
+              class="tl-step"
+              data-detail="Final deadline for panel proposal submission. Late submissions will not be considered for review."
+            >
+              <div class="tl-step__dot"></div>
+              <div class="tl-step__date">May 9, 2026</div>
+              <div class="tl-step__label">Submission Deadline</div>
+            </button>
+            <button
+              class="tl-step"
+              data-detail="Authors are notified of acceptance decisions following double-blind peer review by at least two reviewers."
+            >
+              <div class="tl-step__dot"></div>
+              <div class="tl-step__date">May 30, 2026</div>
+              <div class="tl-step__label">Acceptance Notification</div>
+            </button>
+            <button
+              class="tl-step"
+              data-detail="Accepted authors submit camera-ready versions incorporating reviewer feedback, formatted per Springer LNCS guidelines."
+            >
+              <div class="tl-step__dot"></div>
+              <div class="tl-step__date">Jun 8, 2026</div>
+              <div class="tl-step__label">Camera-ready Due</div>
+            </button>
+            <button
+              class="tl-step"
+              data-detail="The full-day workshop takes place as part of Festival of Learning 2026, featuring 5 panels and the consortium synthesis session."
+            >
+              <div class="tl-step__dot"></div>
+              <div class="tl-step__date">Jun 28, 2026</div>
+              <div class="tl-step__label">Workshop Day</div>
+            </button>
+          </div>
+          <div class="tl-detail" id="tl-detail" aria-live="polite">
+            <span class="tl-detail__icon">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              >
+                <circle cx="7" cy="7" r="5.5" />
+                <path d="M7 6.5v3.2M7 4.3v.3" />
+              </svg>
+            </span>
+            <span id="tl-detail-text"
+              >Select a milestone above to see details.</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMISSION -->
+    <section id="submission" class="section">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Collaborative Article &amp; Submission</span>
+          <h2 class="s-title">How to submit your panel proposal</h2>
+          <p class="s-lead">
+            Submissions must be in English, in Springer LNCS format, submitted
+            as PDF via EasyChair. Incorrect format may result in rejection
+            without review.
+          </p>
+        </div>
+        <div class="sub__grid">
+          <div class="rules rev">
+            <div class="rule">
+              <span class="rule__n">01</span>
+              <p class="rule__text">
+                Submit electronically via
+                <a
+                  href="https://easychair.org/conferences/?conf=waiedu26"
+                  target="_blank"
+                  rel="noopener"
+                  >EasyChair (WAIEDU26)</a
+                >
+                as a PDF file. No other channels accepted.
+              </p>
+            </div>
+            <div class="rule">
+              <span class="rule__n">02</span>
+              <p class="rule__text">
+                Use <strong>Springer LNCS format</strong>. Consult
+                <a
+                  href="https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines"
+                  target="_blank"
+                  rel="noopener"
+                  >Springer's guidelines</a
+                >
+                and use their official LaTeX or Word templates.
+              </p>
+            </div>
+            <div class="rule">
+              <span class="rule__n">03</span>
+              <p class="rule__text">
+                <strong>Maximum 3 pages (PDF)</strong> including: theme and
+                relevance, 3 panelists and moderator, session structure, and
+                expected takeaways.
+              </p>
+            </div>
+            <div class="rule">
+              <span class="rule__n">04</span>
+              <p class="rule__text">
+                Panel sessions run <strong>60 minutes</strong>. Include brief
+                position statements from each panelist and a moderated
+                discussion plan.
+              </p>
+            </div>
+            <div class="rule">
+              <span class="rule__n">05</span>
+              <p class="rule__text">
+                <strong>Double-blind peer review</strong> with at least two
+                reviewers — committee members and invited experts — aligned with
+                Festival of Learning 2026 ethics policies.
+              </p>
+            </div>
+          </div>
+          <div class="rev">
+            <div class="criteria">
+              <div class="criteria__ttl">Review Criteria</div>
+              <div class="crit">
+                <div class="crit__dot"></div>
+                <p class="crit__text">
+                  <strong>Relevance to AIED Unplugged</strong> — alignment with
+                  the workshop's core constraints and goals
+                </p>
+              </div>
+              <div class="crit">
+                <div class="crit__dot"></div>
+                <p class="crit__text">
+                  <strong>Clarity &amp; Rigor</strong> — clear problem framing,
+                  sound methodology, well-structured argument
+                </p>
+              </div>
+              <div class="crit">
+                <div class="crit__dot"></div>
+                <p class="crit__text">
+                  <strong>Contribution to Practice or Policy</strong> —
+                  actionable insights for practitioners and policymakers
+                </p>
+              </div>
+              <div class="crit">
+                <div class="crit__dot"></div>
+                <p class="crit__text">
+                  <strong>Evidence &amp; Method Transparency</strong> — grounded
+                  in data or verifiable experience
+                </p>
+              </div>
+              <div class="crit">
+                <div class="crit__dot"></div>
+                <p class="crit__text">
+                  <strong>Discussion Potential</strong> — capacity to generate
+                  community debate and actionable outcomes
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://easychair.org/conferences/?conf=waiedu26"
+              target="_blank"
+              rel="noopener"
+              class="btn-submit"
+            >
+              Submit via EasyChair
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              >
+                <path d="M2 7h10M8 3l4 4-4 4" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANIZAÇÃO -->
+    <section id="organisation" class="section section--soft">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Organisation</span>
+          <h2 class="s-title">Workshop Chairs</h2>
+          <p class="s-lead">
+            Jointly organized by researchers from leading Brazilian and
+            international institutions, with a commitment to Global South
+            representation.
+          </p>
+        </div>
+        <div class="chairs__grid">
+          <div class="pcard rev">
+            <div class="pcard__role">Workshop Chair</div>
+            <div class="pcard__name">Ig Ibert Bittencourt</div>
+            <div class="pcard__affil">Federal University of Alagoas (UFAL)</div>
+            <button
+              class="pcard__email"
+              data-copy="ig.ibert@ic.ufal.br"
+              type="button"
+              aria-label="Copy email ig.ibert@ic.ufal.br"
+            >
+              <span class="pcard__email-text">ig.ibert@ic.ufal.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Workshop Chair</div>
+            <div class="pcard__name">Seiji Isotani</div>
+            <div class="pcard__affil">University of Pennsylvania</div>
+            <button
+              class="pcard__email"
+              data-copy="sisotani@upenn.edu"
+              type="button"
+              aria-label="Copy email sisotani@upenn.edu"
+            >
+              <span class="pcard__email-text">sisotani@upenn.edu</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Workshop Chair</div>
+            <div class="pcard__name">Thomaz Edson Veloso</div>
+            <div class="pcard__affil">IA.Edu Institute</div>
+            <button
+              class="pcard__email"
+              data-copy="thomaz.veloso@iaedu.org.br"
+              type="button"
+              aria-label="Copy email thomaz.veloso@iaedu.org.br"
+            >
+              <span class="pcard__email-text">thomaz.veloso@iaedu.org.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Workshop Chair</div>
+            <div class="pcard__name">Carlos dos Santos Portela</div>
+            <div class="pcard__affil">Federal University of Pará (UFPA)</div>
+            <button
+              class="pcard__email"
+              data-copy="csp@ufpa.br"
+              type="button"
+              aria-label="Copy email csp@ufpa.br"
+            >
+              <span class="pcard__email-text">csp@ufpa.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+        </div>
+        <div class="s-head rev" style="margin-top: 48px; margin-bottom: 24px">
+          <span class="overline">Organizing Committee</span>
+        </div>
+        <div class="committee__grid">
+          <div class="pcard rev">
+            <div class="pcard__role">Organizing Committee</div>
+            <div class="pcard__name">Emanuel Marques Queiroga</div>
+            <div class="pcard__affil">
+              INCT IA.Edu / Federal Technological University of Paraná
+            </div>
+            <button
+              class="pcard__email"
+              data-copy="emanuelmqueiroga@gmail.com"
+              type="button"
+              aria-label="Copy email emanuelmqueiroga@gmail.com"
+            >
+              <span class="pcard__email-text">emanuelmqueiroga@gmail.com</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Organizing Committee</div>
+            <div class="pcard__name">Maúna Soares de Baldini Rocha</div>
+            <div class="pcard__affil">
+              INCT IA.Edu / Center for Excellence in Social Technologies
+            </div>
+            <button
+              class="pcard__email"
+              data-copy="mauna.rocha@nees.ufal.br"
+              type="button"
+              aria-label="Copy email mauna.rocha@nees.ufal.br"
+            >
+              <span class="pcard__email-text">mauna.rocha@nees.ufal.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Organizing Committee</div>
+            <div class="pcard__name">
+              Nicolas Yan Bittencourt Santana Pereira
+            </div>
+            <div class="pcard__affil">Federal University of Alagoas (UFAL)</div>
+            <button
+              class="pcard__email"
+              data-copy="nybsp@ic.ufal.br"
+              type="button"
+              aria-label="Copy email nybsp@ic.ufal.br"
+            >
+              <span class="pcard__email-text">nybsp@ic.ufal.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Organizing Committee</div>
+            <div class="pcard__name">Cristian Cechinel</div>
+            <div class="pcard__affil">
+              Federal University of Santa Catarina (UFSC)
+            </div>
+            <button
+              class="pcard__email"
+              data-copy="cristian.cechinel@ufsc.br"
+              type="button"
+              aria-label="Copy email cristian.cechinel@ufsc.br"
+            >
+              <span class="pcard__email-text">cristian.cechinel@ufsc.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="pcard rev">
+            <div class="pcard__role">Organizing Committee</div>
+            <div class="pcard__name">Elton Sarmanho Siqueira</div>
+            <div class="pcard__affil">Federal University of Pará (UFPA)</div>
+            <button
+              class="pcard__email"
+              data-copy="eltonss@ufpa.br"
+              type="button"
+              aria-label="Copy email eltonss@ufpa.br"
+            >
+              <span class="pcard__email-text">eltonss@ufpa.br</span
+              ><span class="pcard__email-icon"
+                ><svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="5" width="7" height="7" rx="1" />
+                  <path
+                    d="M9 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v5a1 1 0 001 1h2"
+                  /></svg
+              ></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCEIROS — Seção destacada, fundo branco, cards definidos -->
+    <section class="partners-section">
+      <div class="container">
+        <div class="s-head rev">
+          <span class="overline">Institutional Support</span>
+          <h2 class="s-title">Partner Institutions</h2>
+          <p class="s-lead">
+            WAIEDU 2026 is supported by leading research institutions and
+            funding agencies committed to AI in education and learning equity in
+            Brazil and Latin America.
+          </p>
+        </div>
+        <div class="partners__grid">
+          <a
+            href="https://ufal.br/"
+            target="_blank"
+            rel="noopener"
+            class="partner-card rev"
+          >
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/clients/ufal.png"
+              alt="UFAL"
+            />
+            <div class="partner-card__name">UFAL</div>
+            <div class="partner-card__detail">
+              Federal University of Alagoas — host institution and academic
+              anchor of the workshop.
+            </div>
+          </a>
+          <a
+            href="https://www.nees.ufal.br/"
+            target="_blank"
+            rel="noopener"
+            class="partner-card rev"
+          >
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/clients/nees.png"
+              alt="NEES"
+            />
+            <div class="partner-card__name">NEES</div>
+            <div class="partner-card__detail">
+              Center for Excellence in Social Technologies — research group
+              leading the AIED Unplugged initiative.
+            </div>
+          </a>
+          <a
+            href="https://iaedu.nees.ufal.br/"
+            target="_blank"
+            rel="noopener"
+            class="partner-card rev"
+          >
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/clients/iaedu.png"
+              alt="IA.Edu"
+            />
+            <div class="partner-card__name">IA.Edu</div>
+            <div class="partner-card__detail">
+              National institute advancing AI applications for education across
+              Brazil.
+            </div>
+          </a>
+          <a
+            href="https://unesco.nees.ufal.br/"
+            target="_blank"
+            rel="noopener"
+            class="partner-card rev"
+          >
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/clients/unesco_catedra.png"
+              alt="UNESCO Chair"
+            />
+            <div class="partner-card__name">UNESCO Chair</div>
+            <div class="partner-card__detail">
+              UNESCO Chair partnership supporting equitable, context-aware AI in
+              education.
+            </div>
+          </a>
+          <a
+            href="https://www.gov.br/cnpq/pt-br/"
+            target="_blank"
+            rel="noopener"
+            class="partner-card rev"
+          >
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/clients/cnpq.png"
+              alt="CNPq"
+            />
+            <div class="partner-card__name">CNPq</div>
+            <div class="partner-card__detail">
+              Brazilian National Council for Scientific and Technological
+              Development — research funding agency.
+            </div>
+          </a>
+          <a
+            href="https://www.fapeal.br/"
+            target="_blank"
+            rel="noopener"
+            class="partner-card rev"
+          >
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/clients/fapeal.png"
+              alt="FAPEAL"
+            />
+            <div class="partner-card__name">FAPEAL</div>
+            <div class="partner-card__detail">
+              Alagoas State Research Foundation — regional funding agency
+              supporting local research.
+            </div>
+          </a>
+        </div>
+        <div class="collab-box rev">
+          <div class="collab-box__text">
+            <div class="collab-box__title">Join the Collaborative Article</div>
+            <div class="collab-box__desc">
+              We invite researchers, educators, and practitioners interested in
+              AI in Education for low-infrastructure contexts to join a
+              collaborative position article that will synthesize evidence and
+              emerging consensus on AIED for learning equity in the Global
+              South.
+            </div>
+          </div>
+          <a
+            href="https://chat.whatsapp.com/IjAppgX66gi2YTenP6wG5b"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--solid"
+          >
+            Join us!
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            >
+              <path d="M2 7h10M8 3l4 4-4 4" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" />
+      </svg>
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <img
+              src="https://waiedu.nees.ufal.br/assets/img/logo/logo.svg"
+              alt="WAIEDU"
+              onerror="this.style.display = 'none'"
+            />
+            <span
+              style="
+                font-size: 13px;
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.7);
+              "
+              >WAIEDU 2026</span
+            >
+          </div>
+          <span class="footer__copy"
+            >I Workshop on AIED Unplugged &middot; Festival of Learning 2026
+            &middot; June 28, 2026</span
+          >
+          <ul class="footer__links">
+            <li>
+              <a
+                href="https://easychair.org/conferences/?conf=waiedu26"
+                target="_blank"
+                rel="noopener"
+                >EasyChair</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines"
+                target="_blank"
+                rel="noopener"
+                >Springer LNCS</a
+              >
+            </li>
+            <li>
+              <a href="https://www.nees.ufal.br/" target="_blank" rel="noopener"
+                >NEES/UFAL</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
