@@ -96,7 +96,7 @@
   });
 
   /* ── Countdown to workshop day ── */
-  var workshopDate = new Date('2026-06-28T08:00:00');
+  var workshopDate = new Date('2026-06-28T13:00:00');
   var elDays = document.getElementById('cd-days');
   var elHours = document.getElementById('cd-hours');
   var elMins = document.getElementById('cd-mins');
